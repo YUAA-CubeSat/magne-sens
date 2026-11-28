@@ -1,0 +1,35 @@
+[package]
+name = "magne-sens-firmware"
+version = "0.1.0"
+edition = "2021"
+
+[features]
+default = ["firmware"]
+address-high = []
+firmware = ["dep:cortex-m", "dep:cortex-m-rt", "dep:embassy-executor", "dep:embassy-stm32", "dep:embassy-time", "dep:embassy-sync", "dep:defmt", "dep:defmt-rtt", "dep:panic-probe"]
+
+[[bin]]
+name = "magne-sens-firmware"
+path = "src/main.rs"
+required-features = ["firmware"]
+test = false
+bench = false
+
+[dependencies]
+cortex-m = { version = "0.7", features = ["critical-section-single-core"], optional = true }
+cortex-m-rt = { version = "0.7", optional = true }
+embassy-executor = { version = "0.9", features = ["arch-cortex-m", "executor-thread", "defmt"], optional = true }
+embassy-stm32 = { version = "0.6", features = ["stm32f429zi", "defmt", "time-driver-tim2"], optional = true }
+embassy-time = { version = "0.5", features = ["defmt", "defmt-timestamp-uptime"], optional = true }
+embassy-sync = { version = "0.7", optional = true }
+defmt = { version = "1", optional = true }
+defmt-rtt = { version = "1", optional = true }
+panic-probe = { version = "1", features = ["print-defmt"], optional = true }
+
+heapless = "0.8"
+
+[profile.release]
+debug = 2
+lto = true
+opt-level = "s"
+codegen-units = 1
